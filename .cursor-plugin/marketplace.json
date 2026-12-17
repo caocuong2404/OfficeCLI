@@ -4,13 +4,14 @@
     "name": "caocuong2404"
   },
   "metadata": {
-    "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files using OfficeCLI and its specialized agent skills."
+    "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files with OfficeCLI and 11 specialized agent skills.",
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "officecli",
-      "source": "./skills",
-      "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files using OfficeCLI and its specialized agent skills."
+      "source": "./plugins/officecli",
+      "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files with OfficeCLI and 11 specialized agent skills."
     }
   ]
 }

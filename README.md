@@ -250,7 +250,7 @@ Updates are checked automatically in the background. Disable with `officecli con
 
 ### Install as an agent plugin
 
-This repository also provides a marketplace for Claude Code and Cursor. Both use the same existing skills, including Word, Excel, PowerPoint, academic papers, financial models, dashboards, forms, and Morph presentations.
+This repository also provides a marketplace for Claude Code and Cursor. Both package the same existing skills, including Word, Excel, PowerPoint, academic papers, financial models, dashboards, forms, and Morph presentations.
 
 **Claude Code** (terminal):
 
@@ -259,9 +259,11 @@ claude plugin marketplace add caocuong2404/OfficeCLI
 claude plugin install officecli@officecli-marketplace
 ```
 
-**Cursor**: In Customize, choose Add Marketplace / From GitHub Repository, or use your team's Dashboard → Settings → Plugins to add a custom marketplace (where available). Enter `https://github.com/caocuong2404/OfficeCLI`, then install **OfficeCLI**. Grant the Cursor GitHub app read access if required.
+**Cursor**: In Customize, choose Add Marketplace / From GitHub Repository, or use your team's Dashboard → Settings → Plugins to add a custom marketplace (where available). Enter `https://github.com/caocuong2404/OfficeCLI`, then install **OfficeCLI**. Grant the Cursor GitHub app read access if required. If the marketplace was imported previously, refresh it or remove and re-import it; look under Personal or Team marketplaces rather than the public catalog.
 
 The plugin installs agent skills, not the native OfficeCLI executable. Install `officecli` using one of the methods above in the environment where the agent runs (including cloud agents), then verify `officecli --version`. No plugin installation hooks are run.
+
+For maintainers: `skills/` is the canonical skill source. After changing it, run `bash scripts/sync-agent-plugin.sh` and commit the generated `plugins/officecli/skills/` mirror. CI checks that the copies remain identical.
 
 ## Key Features
 

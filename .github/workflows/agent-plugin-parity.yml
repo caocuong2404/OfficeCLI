@@ -1,0 +1,48 @@
+name: Agent plugin parity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'plugins/officecli/**'
+      - '.claude-plugin/**'
+      - '.cursor-plugin/**'
+      - 'scripts/sync-agent-plugin.sh'
+      - '.github/workflows/agent-plugin-parity.yml'
+      - 'LICENSE'
+      - 'NOTICE'
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'plugins/officecli/**'
+      - '.claude-plugin/**'
+      - '.cursor-plugin/**'
+      - 'scripts/sync-agent-plugin.sh'
+      - '.github/workflows/agent-plugin-parity.yml'
+      - 'LICENSE'
+      - 'NOTICE'
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash scripts/sync-agent-plugin.sh --check
+      - name: Validate marketplace paths and manifest names
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for kind in ('claude', 'cursor'):
+              folder = f'.{kind}-plugin'
+              marketplace = json.loads(Path(folder, 'marketplace.json').read_text())
+              for entry in marketplace['plugins']:
+                  root = Path(entry['source'])
+                  manifest = json.loads((root / folder / 'plugin.json').read_text())
+                  assert entry['name'] == manifest['name']
+                  assert list((root / 'skills').glob('*/SKILL.md'))
+          PY

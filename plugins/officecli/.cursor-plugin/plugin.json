@@ -1,0 +1,21 @@
+{
+  "name": "officecli",
+  "version": "1.0.0",
+  "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files with OfficeCLI and 11 specialized agent skills.",
+  "author": {
+    "name": "iOfficeAI"
+  },
+  "homepage": "https://officecli.ai",
+  "repository": "https://github.com/caocuong2404/OfficeCLI",
+  "license": "Apache-2.0",
+  "keywords": [
+    "office",
+    "docx",
+    "xlsx",
+    "pptx",
+    "agent-skills"
+  ],
+  "displayName": "OfficeCLI",
+  "category": "productivity",
+  "skills": "./skills/"
+}
