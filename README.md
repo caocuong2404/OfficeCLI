@@ -263,7 +263,7 @@ claude plugin install officecli@officecli-marketplace
 
 The plugin installs agent skills, not the native OfficeCLI executable. Install `officecli` using one of the methods above in the environment where the agent runs (including cloud agents), then verify `officecli --version`. No plugin installation hooks are run.
 
-For maintainers: `skills/` is the canonical skill source. After changing it, run `bash scripts/sync-agent-plugin.sh` and commit the generated `plugins/officecli/skills/` mirror. CI checks that the copies remain identical.
+For maintainers: both marketplaces use the repository root (`source: "./"`) as the plugin root. `skills/` is the single canonical skill directory; no generated mirror, sync script, or filesystem symlinks are needed.
 
 ## Key Features
 

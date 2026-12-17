@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files with OfficeCLI and 11 specialized agent skills.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "officecli",
-      "source": "./plugins/officecli",
+      "source": "./",
       "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files with OfficeCLI and 11 specialized agent skills.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "iOfficeAI"
       },
