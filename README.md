@@ -248,6 +248,21 @@ officecli            # bare invocation also triggers install
 
 Updates are checked automatically in the background. Disable with `officecli config autoUpdate false` or skip per-invocation with `OFFICECLI_SKIP_UPDATE=1`. Configuration lives under `~/.officecli/config.json`.
 
+### Install as an agent plugin
+
+This repository also provides a marketplace for Claude Code and Cursor. Both use the same existing skills, including Word, Excel, PowerPoint, academic papers, financial models, dashboards, forms, and Morph presentations.
+
+**Claude Code** (terminal):
+
+```bash
+claude plugin marketplace add caocuong2404/OfficeCLI
+claude plugin install officecli@officecli-marketplace
+```
+
+**Cursor**: In Customize, choose Add Marketplace / From GitHub Repository, or use your team's Dashboard → Settings → Plugins to add a custom marketplace (where available). Enter `https://github.com/caocuong2404/OfficeCLI`, then install **OfficeCLI**. Grant the Cursor GitHub app read access if required.
+
+The plugin installs agent skills, not the native OfficeCLI executable. Install `officecli` using one of the methods above in the environment where the agent runs (including cloud agents), then verify `officecli --version`. No plugin installation hooks are run.
+
 ## Key Features
 
 ### Built-in Engines & Generation Primitives

@@ -1,0 +1,16 @@
+{
+  "name": "officecli-marketplace",
+  "owner": {
+    "name": "caocuong2404"
+  },
+  "metadata": {
+    "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files using OfficeCLI and its specialized agent skills."
+  },
+  "plugins": [
+    {
+      "name": "officecli",
+      "source": "./skills",
+      "description": "Create, inspect, edit, and validate Word, Excel, and PowerPoint files using OfficeCLI and its specialized agent skills."
+    }
+  ]
+}
